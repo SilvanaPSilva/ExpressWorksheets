@@ -8,6 +8,19 @@ app.get("/ping", async (_req : Request, res: Response) => {
     }); 
 }); 
 
+app.get('/bananas', async (_req : Request, res: Response) => { 
+    res.json({ 
+        message: "This is Bananas", 
+    }); 
+}); 
+
+app.get('/passionfruit', async (_req : Request, res: Response) => { 
+    res.json({ 
+        message: "This is Passion Fruit", 
+    }); 
+}); 
+
 app.listen(PORT, () => { 
     console.log("Server is running on port", PORT);
-}); 
+});
+
