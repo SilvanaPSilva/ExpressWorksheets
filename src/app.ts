@@ -1,8 +1,9 @@
 import express, {Application, Request, Response} from "express" ;
 import carRoutes from './routes/cars';
+const app: Application = express();
+app.use(express.json());
 
 const PORT = process.env.PORT || 1000; 
-const app: Application = express(); 
 
 app.use((req, _res, next) => { 
     console.log(`${req.method} ${req.originalUrl}`); 
