@@ -1,4 +1,5 @@
 import express, {Application, Request, Response} from "express" ;
+import carRoutes from './routes/cars';
 
 const PORT = process.env.PORT || 1000; 
 const app: Application = express(); 
