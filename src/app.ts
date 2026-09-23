@@ -34,4 +34,3 @@ app.get('/passionfruit', async (_req : Request, res: Response) => {
 app.listen(PORT, () => { 
     console.log("Server is running on port", PORT);
 });
-
