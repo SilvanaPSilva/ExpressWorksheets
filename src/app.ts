@@ -1,7 +1,9 @@
 import express, {Application, Request, Response} from "express" ;
+import { env } from "./config/env";
 import carRoutes from './routes/cars';
 
-const PORT = process.env.PORT || 1000; 
+//const PORT = process.env.PORT || 1000; W2
+const PORT = env.port; 
 const app: Application = express(); 
 
 app.use((req, _res, next) => { 
