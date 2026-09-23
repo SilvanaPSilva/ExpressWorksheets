@@ -3,6 +3,9 @@ import carRoutes from './routes/cars';
 const app: Application = express();
 app.use(express.json());
 
+// register car routes
+app.use('/cars', carRoutes);
+
 const PORT = process.env.PORT || 1000; 
 
 app.use((req, _res, next) => { 
