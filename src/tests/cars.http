@@ -1,23 +1,30 @@
-@endpoint = http://localhost:3001/api/v1/cars
+@endpoint = http://localhost:3000/api/v1/cars
 
 ###
 POST {{endpoint}} HTTP/1.1
 content-type: application/json
 
-{ "test" : "post test"}
+{
+  "make": "BYD",
+  "model": "Dolphin"
+}
 
 ###
 GET  {{endpoint}} HTTP/3.0
 content-type: application/json
 
 ###
-GET  {{endpoint}}/sillycarID HTTP/3.0
+GET  {{endpoint}}/6acab644a37aacc98fa475c8 HTTP/1.1
 content-type: application/json
 
 ###
-DELETE  {{endpoint}}/sillycarID HTTP/3.0
+DELETE  {{endpoint}}/6acab644a37aacc98fa475c8 HTTP/1.1
 content-type: application/json
 
 ###
-PUT  {{endpoint}}/sillycarID HTTP/3.0
+PUT  {{endpoint}}/6acab644a37aacc98fa475c8 HTTP/1.1
 content-type: application/json
+
+{
+  "model": "Dolphin Test"
+}

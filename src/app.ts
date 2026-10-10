@@ -13,7 +13,7 @@ app.use((req, _res, next) => {
     next(); 
 }); 
 
-// test > app.use(express.json()) > controllers > services > models > database
+app.use(express.json()) // controllers > services > models > database
 
 /* MORE ABOUT THE CODE ABOVE:
 >> const app:        Application = express(): calls express() to create the application and stores it in app.
@@ -52,10 +52,9 @@ app.get('/passionfruit', async (_req : Request, res: Response) => {
 
 const startServer = async () => {
   await connectDB();
-
-app.listen(PORT, () => { 
-    console.log("Server is running on port", PORT);
-});
+  app.listen(PORT, () => { 
+        console.log("Server is running on port", PORT);
+  });
 };
 
 startServer();

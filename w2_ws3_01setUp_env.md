@@ -64,5 +64,3 @@ import { env } from "./config/env";
 ```JavaScript
 const port = env.port
 ```
-
-6.
