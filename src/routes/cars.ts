@@ -4,8 +4,7 @@ import { CarController } from '../controllers/cars';
 const router = Router();
 const carController = new CarController(); 
 
-router.get('/', carController.getCars); 
-
+router.get('/', carController.getCars);
 router.get('/:id', carController.getCarById); 
 router.post('/', carController.createCar); 
 router.put('/:id', carController.updateCar); 
@@ -13,3 +12,10 @@ router.delete('/:id', carController.deleteCar);
 
 export default router; 
 
+/*
+This file exports a ROUTER object, [export default router; ] which maps requests onto the controller for handling the request.
+Take note of the syntax for a route parameter the **:id**:
+    [router.put('/:id', carController.updateCar);]
+    [router.delete('/:id', carController.deleteCar);]
+Its indicates that what ever value appears in the route, will be added as a value to the 'id key' in the **req.params** object.
+*/
