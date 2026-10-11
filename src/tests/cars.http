@@ -1,0 +1,45 @@
+@endpoint = http://localhost:3000/api/v1/cars
+
+###
+# @name postACar
+POST {{endpoint}} HTTP/1.1
+content-type: application/json
+x-api-key: blahblah
+
+{
+  "make": "Make2",
+  "model": "Model2",
+  "year": 2020
+}
+
+###
+
+@newCar = {{postACar.response.body._id}}
+
+###
+GET http://localhost:3000/api/v1/cars HTTP/1.1
+content-type: application/json
+x-api-key: blahblah
+
+###
+GET  {{endpoint}}/{{newCar}} HTTP/3.0
+content-type: application/json
+
+###
+GET  {{endpoint}}/6acab644a37aacc98fa475c8 HTTP/1.1
+content-type: application/json
+
+###
+DELETE  {{endpoint}}/6acab644a37aacc98fa475c8 HTTP/1.1
+content-type: application/json
+
+###
+PUT  {{endpoint}}/6acab644a37aacc98fa475c8 HTTP/1.1
+content-type: application/json
+x-api-key: blahblah
+
+{
+  "make": "Make2",
+  "model": "Model2",
+  "year": 1940
+}
