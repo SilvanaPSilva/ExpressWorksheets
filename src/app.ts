@@ -1,17 +1,32 @@
 import express, {Application, Request, Response} from "express" ;
 import { env } from "./config/env";
-import carRoutes from './routes/cars'; // 3rd. steps | Edit the app.ts file to import the routes
 import { connectDB } from "./config/database";
+//import {authenticateKey} from './middleware/auth.middleware';
+import carRoutes from './routes/cars'; // 3rd. steps | Edit the app.ts file to import the routes
+import { logRequest } from "./middleware/logging.middleware";
 
 //const PORT = process.env.PORT || 1000; W2 not working because process.env.PORT is undefined. So, we will use the env.port from the env.ts file instead.
 const PORT = env.port; 
 
 //This prepares the Server to RECEIVE Requests and SEND Responses.
 const app: Application = express();
+
+/*  Authentication BEFORE the Logging Middleware.
+ Put before the loggin only register the routes that pass the authentication middleware. 
+ This means that the routes will only be accessible if the request has a valid API key in the headers.
+*/
+//app.use('/api/v1/cars', authenticateKey, carRoutes)
+
+//Middleware de Logging
+//Logging means recording information. It records the Method and URL of each request in the terminal.
+//app.use(logRequest);
+/* This part was moved to the logging.middleware.ts It is now imported and used as a middleware in the app.ts file.
 app.use((req, _res, next) => { 
     console.log(`${req.method} ${req.originalUrl}`); 
     next(); 
-}); 
+});*/ 
+
+
 
 app.use(express.json()) // controllers > services > models > database
 
@@ -30,8 +45,18 @@ app.use(express.json()) // controllers > services > models > database
 
 // Register routes
 //app.use('/cars', carRoutes);
-app.use('/api/v1/cars', carRoutes);//3.1 steps | Edit the app.ts file to register the routes (Tell the application to use this router)
 
+/* Authentication AFTER the Logging Middleware. 
+ This means the registered the block resquests will be logged in the terminal,
+ but only the requests that pass the authentication middleware will be processed by the carRoutes router. 
+ The requests that do not pass the authentication middleware will be rejected with a 401 Unauthorized 
+ response and will not reach the carRoutes router.
+*/
+//app.use(authenticateKey); // Requires x-api-key for all resquest reaching the carRoutes router resgistered after it.
+app.use('/api/v1/cars', carRoutes);// Registers the car routes without adding autentication.
+//app.use('/api/v1/cars', authenticateKey, carRoutes);//Requires x-api-key only for car routes, then forwards the request to the router.
+
+//Routes
 app.get("/ping", async (_req : Request, res: Response) => {
     res.json({ 
     message: "Hello from Sil"  
