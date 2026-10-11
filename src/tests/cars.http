@@ -4,11 +4,12 @@
 # @name postACar
 POST {{endpoint}} HTTP/1.1
 content-type: application/json
-//x-api-key: blahblah
+x-api-key: blahblah
 
 {
   "make": "Make2",
-  "model": "Model2"
+  "model": "Model2",
+  "year": 2020
 }
 
 ###
@@ -35,7 +36,10 @@ content-type: application/json
 ###
 PUT  {{endpoint}}/6acab644a37aacc98fa475c8 HTTP/1.1
 content-type: application/json
+x-api-key: blahblah
 
 {
-  "model": "Dolphin Test"
+  "make": "Make2",
+  "model": "Model2",
+  "year": 1940
 }

@@ -2,6 +2,9 @@ import { Router } from 'express';
 import { CarController } from '../controllers/cars';  
 import { authenticateKey } from '../middleware/auth.middleware'; // Import the authentication middleware
 import { logRequest } from '../middleware/logging.middleware'; // Import the logging middleware
+import { validate } from '../middleware/validate.middleware';
+import { createCarZSchema } from '../models/cars';
+import { updateCarZSchema } from '../models/cars';
 
 const router = Router();
 const carController = new CarController(); 
@@ -10,8 +13,10 @@ router.get('/', carController.getCars);
 router.get('/:id', carController.getCarById); 
 //router.post('/', carController.createCar); 
 //router.post('/', authenticateKey, carController.createCar);
-router.post('/', authenticateKey, logRequest, carController.createCar);
-router.put('/:id', carController.updateCar); 
+router.post('/', authenticateKey, logRequest, validate(createCarZSchema), carController.createCar);
+//router.post('/', authenticateKey, logRequest, carController.createCar);
+//router.put('/:id', carController.updateCar); 
+router.put('/:id', authenticateKey, logRequest, validate(updateCarZSchema), carController.updateCar);
 router.delete('/:id', carController.deleteCar); 
 
 export default router; 
