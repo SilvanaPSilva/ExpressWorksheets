@@ -3,7 +3,7 @@ import { env } from "./config/env";
 import { connectDB } from "./config/database";
 //import {authenticateKey} from './middleware/auth.middleware';
 import carRoutes from './routes/cars'; // 3rd. steps | Edit the app.ts file to import the routes
-import { logRequest } from "./middleware/logging.middleware";
+//import { logRequest } from "./middleware/logging.middleware";
 
 //const PORT = process.env.PORT || 1000; W2 not working because process.env.PORT is undefined. So, we will use the env.port from the env.ts file instead.
 const PORT = env.port; 
