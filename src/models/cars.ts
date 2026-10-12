@@ -15,7 +15,29 @@ const carSchema = new Schema<ICar>(
   },
   { timestamps: true }
 );
-
+/**
+ * @openapi
+ * components:
+ *   schemas:
+ *     CreateCarInput:
+ *       type: object
+ *       required:
+ *         - make
+ *         - model
+ *       properties:
+ *         make:
+ *           type: string
+ *           minLength: 1
+ *           example: Renault
+ *         model:
+ *           type: string
+ *           minLength: 1
+ *           example: Megane
+ *         year:
+ *           type: number
+ *           minimum: 1950
+ *           example: 2010
+ */
 export const createCarZSchema = z.object({
   make: z.string().min(1),
   model: z.string().min(1),

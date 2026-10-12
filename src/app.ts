@@ -4,6 +4,8 @@ import { connectDB } from "./config/database";
 //import {authenticateKey} from './middleware/auth.middleware';
 import carRoutes from './routes/cars'; // 3rd. steps | Edit the app.ts file to import the routes
 //import { logRequest } from "./middleware/logging.middleware";
+import swaggerUi from 'swagger-ui-express';
+import { swaggerSpec } from "./config/swagger";
 
 //const PORT = process.env.PORT || 1000; W2 not working because process.env.PORT is undefined. So, we will use the env.port from the env.ts file instead.
 const PORT = env.port; 
@@ -25,8 +27,6 @@ app.use((req, _res, next) => {
     console.log(`${req.method} ${req.originalUrl}`); 
     next(); 
 });*/ 
-
-
 
 app.use(express.json()) // controllers > services > models > database
 
@@ -55,6 +55,10 @@ app.use(express.json()) // controllers > services > models > database
 //app.use(authenticateKey); // Requires x-api-key for all resquest reaching the carRoutes router resgistered after it.
 app.use('/api/v1/cars', carRoutes);// Registers the car routes without adding autentication.
 //app.use('/api/v1/cars', authenticateKey, carRoutes);//Requires x-api-key only for car routes, then forwards the request to the router.
+
+app.use('/api-docs',swaggerUi.serve,swaggerUi.setup(swaggerSpec)
+);
+
 
 //Routes
 app.get("/ping", async (_req : Request, res: Response) => {
