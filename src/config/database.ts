@@ -1,8 +1,12 @@
 import {env} from '../config/env';
-
 import mongoose from 'mongoose';
 
 const uri = env.mongoURI ;
+
+export const disconnectDB = async (): Promise<void> => {
+  await mongoose.disconnect();
+}
+
 
 export const connectDB = async (): Promise<void> => {
   try {

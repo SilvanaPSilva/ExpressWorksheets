@@ -1,18 +1,21 @@
 import express, {Application, Request, Response} from "express" ;
-import { env } from "./config/env";
-import { connectDB } from "./config/database";
-//import {authenticateKey} from './middleware/auth.middleware';
-import carRoutes from './routes/cars'; // 3rd. steps | Edit the app.ts file to import the routes
-//import { logRequest } from "./middleware/logging.middleware";
+import carRoutes from './routes/cars'; // 3rd. steps | Edit t
+// he app.ts file to import the routes
 import swaggerUi from 'swagger-ui-express';
 import { swaggerSpec } from "./config/swagger";
+//old imports
+//import { env } from "./config/env";
+//import { connectDB } from "./config/database";
+//import {authenticateKey} from './middleware/auth.middleware';
+//import { logRequest } from "./middleware/logging.middleware";
+
 
 //const PORT = process.env.PORT || 1000; W2 not working because process.env.PORT is undefined. So, we will use the env.port from the env.ts file instead.
-const PORT = env.port; 
+//const PORT = env.port; 
 
 //This prepares the Server to RECEIVE Requests and SEND Responses.
-const app: Application = express();
-
+export const app: Application = express();
+// #region more details
 /*  Authentication BEFORE the Logging Middleware.
  Put before the loggin only register the routes that pass the authentication middleware. 
  This means that the routes will only be accessible if the request has a valid API key in the headers.
@@ -27,7 +30,7 @@ app.use((req, _res, next) => {
     console.log(`${req.method} ${req.originalUrl}`); 
     next(); 
 });*/ 
-
+// #endregion
 app.use(express.json()) // controllers > services > models > database
 
 /* MORE ABOUT THE CODE ABOVE:
@@ -59,7 +62,6 @@ app.use('/api/v1/cars', carRoutes);// Registers the car routes without adding au
 app.use('/api-docs',swaggerUi.serve,swaggerUi.setup(swaggerSpec)
 );
 
-
 //Routes
 app.get("/ping", async (_req : Request, res: Response) => {
     res.json({ 
@@ -79,11 +81,11 @@ app.get('/passionfruit', async (_req : Request, res: Response) => {
     });
 });
 
-const startServer = async () => {
-  await connectDB();
-  app.listen(PORT, () => { 
-        console.log("Server is running on port", PORT);
-  });
-};
+//const startServer = async () => {
+//  await connectDB();
+//  app.listen(PORT, () => { 
+//        console.log("Server is running on port", PORT);
+//  });
+//};
 
-startServer();
+//startServer();
