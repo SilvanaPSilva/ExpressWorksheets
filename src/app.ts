@@ -4,6 +4,7 @@ import carRoutes from './routes/cars'; // 3rd. steps | Edit t
 import swaggerUi from 'swagger-ui-express';
 import { swaggerSpec } from "./config/swagger";
 import 'dotenv/config';
+import { errorHandler } from "./middleware/error.middleware";
 //old imports
 //import { env } from "./config/env";
 //import { connectDB } from "./config/database";
@@ -34,33 +35,11 @@ app.use((req, _res, next) => {
     next(); 
 });*/ 
 // #endregion
-app.use(express.json()) // controllers > services > models > database
+app.use(express.json())
+// reads JSON data sent in the request body and makes it available in req.body.
 
-/* MORE ABOUT THE CODE ABOVE:
->> const app:        Application = express(): calls express() to create the application and stores it in app.
->> PORT:             stores the port number, such as 1000. It is not the server.
->> express.json():   reads JSON data sent in the request body and makes it available in req.body.
-
->> middleware:       Displays the request method and URL in the terminal, such as GET /cars. Then it calls next().
-                    app.use((req, _res, next) => { 
-                        console.log(`${req.method} ${req.originalUrl}`); 
-                        next(); 
-                    }); 
->>app.listen(PORT, ...): starts the server on that port.
-*/
-
-// Register routes
-//app.use('/cars', carRoutes);
-
-/* Authentication AFTER the Logging Middleware. 
- This means the registered the block resquests will be logged in the terminal,
- but only the requests that pass the authentication middleware will be processed by the carRoutes router. 
- The requests that do not pass the authentication middleware will be rejected with a 401 Unauthorized 
- response and will not reach the carRoutes router.
-*/
-//app.use(authenticateKey); // Requires x-api-key for all resquest reaching the carRoutes router resgistered after it.
-app.use('/api/v1/cars', carRoutes);// Registers the car routes without adding autentication.
-//app.use('/api/v1/cars', authenticateKey, carRoutes);//Requires x-api-key only for car routes, then forwards the request to the router.
+app.use('/api/v1/cars', carRoutes);
+// Registers the car routes without adding autentication.
 
 app.use('/api-docs',swaggerUi.serve,swaggerUi.setup(swaggerSpec)
 );
@@ -94,6 +73,8 @@ app.get("/pung", async (_req : Request, res: Response) => {
      throw new Error("Simulated error in /pung route");
 });
 
+app.use(errorHandler)
+//Register the error handling middleware after all other routes and middleware. This ensures that it can catch errors from any part of the application.
 
 //const startServer = async () => {
 //  await connectDB();

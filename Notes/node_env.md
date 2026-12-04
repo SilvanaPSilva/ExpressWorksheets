@@ -29,3 +29,42 @@ nodeEnv: process.env.NODE_ENV ?? "development"
 
 This means: use the value of NODE_ENV; if it is missing, use "development".
 NODE_ENV controls the execution mode. Error-handling middleware centralises error responses. These are separate responsibilities.
+
+### Loading Environment Variables
+
+```ts
+import 'dotenv/config';
+```
+
+This import loads variables from the `.env` file into `process.env`.
+
+It must run **before the application needs those variables**. For example, Express checks `NODE_ENV` when `express()` creates the application:
+
+```ts
+import 'dotenv/config';
+import express from 'express';
+
+export const app = express();
+```
+
+In our project, Express was created before `.env` was loaded. Therefore, `NODE_ENV` was initially `undefined`, and Express selected its default mode: `development`.
+
+> Loading `.env` before creating the Express application allows Express to recognise `NODE_ENV=production`.
+
+### Comments in `.env` Files
+
+Use **`#`** to write comments or temporarily disable a setting. Do not use JavaScript's `//` comment syntax.
+
+```dotenv
+PORT=3000
+
+# Production mode is disabled.
+# NODE_ENV=production
+
+# Development mode is active.
+NODE_ENV=development
+```
+
+Lines beginning with `#` are ignored. Keep only one `NODE_ENV` setting active.
+
+> After editing `.env`, save the file and restart the server to apply the changes.

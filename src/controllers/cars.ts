@@ -19,13 +19,8 @@ export class CarController {
  *         description: Internal server error
  */
      getCars = async (_req: Request, res: Response): Promise<void> => {
-
-    try {
       const cars = await carService.getAllCars();
       res.status(200).json(cars);
-    } catch (error) {
-      res.status(500).json({ message: 'Error fetching cars', error });
-    }
   };
 
 /**
@@ -49,18 +44,10 @@ export class CarController {
 *       500:
 *         description: Internal server error
 */
-getCarById = async (req: Request, res: Response): Promise<void> => {
-    try {
+getCarById = async (req: Request, res: Response): Promise<void> => {    
       const id = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
-      const car = await carService.getCarById(id);
-      if (!car) {
-        res.status(404).json({ message: 'Car not found' });
-        return;
-      }
-      res.status(200).json(car);
-    } catch (error) {
-      res.status(500).json({ message: 'Error fetching car', error });
-    }
+      const car = await carService.getCarById(id);      
+      res.status(200).json(car);    
   };
   
 /**
@@ -85,39 +72,53 @@ getCarById = async (req: Request, res: Response): Promise<void> => {
  *         description: Internal server error
  */
 createCar = async (req: Request, res: Response): Promise<void> => {
-    try {
-      //
-      //const validation = createCarZSchema.safeParse(req.body);
-      //showup terminal
-      //console.log(validation);
-      //if (!validation.success) {
-      //console.log(validation.error.issues);}
-      //console.log
-      //if (!validation.success) {
-      //  res.status(400).json({ message: 'Invalid car data', errors: validation.error.issues });
-      //  return;
-      //}
       const newCar = await carService.createCar(req.body);
       res.status(201).json(newCar);
-
-    } catch (error) {
-      res.status(500).json({ message: 'Error inserting into MongoDB', error });
-    }
   }; 
 
-updateCar = async (req: Request, res: Response): Promise<void> => {
-    try {
+  //#region chatCPT generated code for updateCar
+/**
+ * @openapi
+ * /cars/{id}:
+ *   put:
+ *     summary: Update a car
+ *     tags:
+ *       - Cars
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               make:
+ *                 type: string
+ *               model:
+ *                 type: string
+ *               year:
+ *                 type: number
+ *     responses:
+ *       200:
+ *         description: Successfully updated car
+ *       400:
+ *         description: Invalid request data
+ *       404:
+ *         description: Car not found
+ *       500:
+ *         description: Internal server error
+ */  //#endregion chatCPT generated code for updateCar
+updateCar = async (req: Request, res: Response): Promise<void> => {    
       const id = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
       const updatedCar = await carService.updateCar(id, req.body);
-      if (!updatedCar) {
-        res.status(404).json({ message: 'Car not found' });
-        return;
-      }
-      res.status(200).json(updatedCar);
-    } catch (error) {
-      res.status(500).json({ message: 'Error updating car', error });
-    }
+      res.status(200).json(updatedCar);      
   };
+  
 /**
 * @openapi
 * /cars/{id}:
@@ -133,31 +134,24 @@ updateCar = async (req: Request, res: Response): Promise<void> => {
 *           type: string
 *     responses:
 *       200:
-*         description: Car found
+*         description: Car deleted successfully
 *       404:
 *         description: Car not found
 *       500:
 *         description: Internal server error
 */
-
-  deleteCar = async (req: Request, res: Response): Promise<void> => {
-    try {
+  deleteCar = async (req: Request, res: Response): Promise<void> => {    
       const id = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
       const deletedCar = await carService.deleteCar(id);
-      if (!deletedCar) {
-        res.status(404).json({ message: 'Car not found' });
-        return;
-      }
       res.status(200).json({
         message: 'Car deleted successfully',
         data: deletedCar
       });
-    } catch (error) {
-      res.status(500).json({ message: 'Error deleting car', error });
-    }
-  };
-} 
- /*
+};
+
+}
+
+/*
 The code above is defining five functions. Each of which is a request handling function.
 The function takes two parameters: a request and a response.
 
