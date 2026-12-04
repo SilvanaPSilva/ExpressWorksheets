@@ -3,6 +3,7 @@ import carRoutes from './routes/cars'; // 3rd. steps | Edit t
 // he app.ts file to import the routes
 import swaggerUi from 'swagger-ui-express';
 import { swaggerSpec } from "./config/swagger";
+import 'dotenv/config';
 //old imports
 //import { env } from "./config/env";
 //import { connectDB } from "./config/database";
@@ -15,6 +16,8 @@ import { swaggerSpec } from "./config/swagger";
 
 //This prepares the Server to RECEIVE Requests and SEND Responses.
 export const app: Application = express();
+console.log("Express environment:", app.get("env"));
+console.log("NODE_ENV:", process.env.NODE_ENV);
 // #region more details
 /*  Authentication BEFORE the Logging Middleware.
  Put before the loggin only register the routes that pass the authentication middleware. 
@@ -80,6 +83,17 @@ app.get('/passionfruit', async (_req : Request, res: Response) => {
         message: "This is Passion Fruit",
     });
 });
+
+app.get("/pong", (_req : Request, res: Response) => {
+    console.log("Received request to /pong");
+    throw new Error("Simulated error in /pong route");
+});
+
+app.get("/pung", async (_req : Request, res: Response) => {
+    console.log("Received request to /pung");
+     throw new Error("Simulated error in /pung route");
+});
+
 
 //const startServer = async () => {
 //  await connectDB();
