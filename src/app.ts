@@ -1,17 +1,16 @@
-import express, {Application, Request, Response} from "express" ;
-import carRoutes from './routes/cars'; // 3rd. steps | Edit t
-// he app.ts file to import the routes
-import swaggerUi from 'swagger-ui-express';
-import { swaggerSpec } from "./config/swagger";
-import 'dotenv/config';
+import express, { Application, Request, Response } from "express";
 import { errorHandler } from "./middleware/error.middleware";
+import { swaggerSpec } from "./config/swagger";
+import swaggerUi from 'swagger-ui-express';
+import carRoutes from './routes/cars'; 
+import cors from 'cors';
+import 'dotenv/config';
+
 //old imports
 //import { env } from "./config/env";
 //import { connectDB } from "./config/database";
 //import {authenticateKey} from './middleware/auth.middleware';
 //import { logRequest } from "./middleware/logging.middleware";
-
-
 //const PORT = process.env.PORT || 1000; W2 not working because process.env.PORT is undefined. So, we will use the env.port from the env.ts file instead.
 //const PORT = env.port; 
 
@@ -33,44 +32,45 @@ console.log("NODE_ENV:", process.env.NODE_ENV);
 app.use((req, _res, next) => { 
     console.log(`${req.method} ${req.originalUrl}`); 
     next(); 
-});*/ 
+});*/
 // #endregion
+app.use(cors());
 app.use(express.json())
 // reads JSON data sent in the request body and makes it available in req.body.
 
 app.use('/api/v1/cars', carRoutes);
 // Registers the car routes without adding autentication.
 
-app.use('/api-docs',swaggerUi.serve,swaggerUi.setup(swaggerSpec)
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec)
 );
 
 //Routes
-app.get("/ping", async (_req : Request, res: Response) => {
-    res.json({ 
-    message: "Hello from Sil"  
-    }); 
-}); 
-
-app.get('/bananas', async (_req: Request, res: Response) => {
-  res.json({
-    message: "This is Bananas",
-  });
+app.get("/ping", async (_req: Request, res: Response) => {
+    res.json({
+        message: "Hello from Sil"
+    });
 });
 
-app.get('/passionfruit', async (_req : Request, res: Response) => {
+app.get('/bananas', async (_req: Request, res: Response) => {
+    res.json({
+        message: "This is Bananas",
+    });
+});
+
+app.get('/passionfruit', async (_req: Request, res: Response) => {
     res.json({
         message: "This is Passion Fruit",
     });
 });
 
-app.get("/pong", (_req : Request, res: Response) => {
+app.get("/pong", (_req: Request, res: Response) => {
     console.log("Received request to /pong");
     throw new Error("Simulated error in /pong route");
 });
 
-app.get("/pung", async (_req : Request, res: Response) => {
+app.get("/pung", async (_req: Request, res: Response) => {
     console.log("Received request to /pung");
-     throw new Error("Simulated error in /pung route");
+    throw new Error("Simulated error in /pung route");
 });
 
 app.use(errorHandler)
@@ -78,7 +78,7 @@ app.use(errorHandler)
 
 //const startServer = async () => {
 //  await connectDB();
-//  app.listen(PORT, () => { 
+//  app.listen(PORT, () => {
 //        console.log("Server is running on port", PORT);
 //  });
 //};
