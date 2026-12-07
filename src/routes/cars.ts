@@ -11,11 +11,15 @@ const router = Router();
 const carController = new CarController(); 
 
 router.get('/', carController.getCars);
+
 //router.get('/:id', carController.getCarById); 
 router.get('/:id', validate(carParamsSchema),carController.getCarById); 
+
 router.post('/', authenticateKey, logRequest, validate(createCarZSchema), carController.createCar);
 router.put('/:id', authenticateKey, logRequest, validate(updateCarZSchema), carController.updateCar);
-router.delete('/:id', carController.deleteCar); 
+
+//router.delete('/:id', authenticateKey, logRequest, carController.deleteCar); 
+router.delete('/:id', validate(carParamsSchema), carController.deleteCar); 
 
 // #region old routes
 /*
