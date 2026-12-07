@@ -23,9 +23,9 @@ describe('GET /cars', () => {
 describe('Car CRUD lifecycle', () => {
   it('should create, retrieve, update and delete a car', async () => {
     const carData = {
-      make: 'Test Make',
-      model: 'Test Model',
-      year: 2020
+      Make: 'Test Make',
+      Model: 'Test Model',
+      Year: 2020
     };
 
     let carId: string | undefined;
@@ -56,7 +56,7 @@ describe('Car CRUD lifecycle', () => {
       // 3. Update it
       const updatedData = {
         ...carData,
-        year: 2021
+        Year: 2021
       };
 
       const updated = await request(app)
@@ -101,9 +101,9 @@ describe('Car API error responses', () => {
     const response = await request(app)
       .post('/api/v1/cars')
       .send({
-        make: 'Test Make',
-        model: 'Test Model',
-        year: 2020
+        Make: 'Test Make',
+        Model: 'Test Model',
+        Year: 2020
       });
 
     expect(response.status).toBe(401);
@@ -117,9 +117,9 @@ describe('Car API error responses', () => {
     .post('/api/v1/cars')
     .set('x-api-key', 'blahblah')
     .send({
-      make: 'Test Make',
-      model: 'Test Model',
-      year: 1940
+      Make: 'Test Make',
+      Model: 'Test Model',
+      Year: 1940
     });
 
   expect(response.status).toBe(400);
@@ -127,7 +127,7 @@ describe('Car API error responses', () => {
   expect(response.body.errors).toEqual(
     expect.arrayContaining([
       expect.objectContaining({
-        path: ['year'],
+        path: ['Year'],
         code: 'too_small'
       })
     ])    
@@ -151,9 +151,9 @@ it('should return 404 when updating a non-existent car', async () => {
     .put(`/api/v1/cars/${missingId}`)
     .set('x-api-key', 'blahblah')
     .send({
-      make: 'Test Make',
-      model: 'Test Model',
-      year: 2020
+      Make: 'Test Make',
+      Model: 'Test Model',
+      Year: 2020
     });
 
   expect(response.status).toBe(404);
@@ -167,9 +167,9 @@ it('should return 401 when updating a car without an API key', async () => {
     .put(`/api/v1/cars/${missingId}`)
     //.set('x-api-key', 'blahblah')
     .send({
-      make: 'Test Make',
-      model: 'Test Model',
-      year: 2020
+      Make: 'Test Make',
+      Model: 'Test Model',
+      Year: 2020
     });
 
   expect(response.status).toBe(401);
@@ -183,9 +183,9 @@ it('should return 400 when updating a car with an invalid year', async () => {
     .put(`/api/v1/cars/${missingId}`)
     .set('x-api-key', 'blahblah')
     .send({
-      make: 'Test Make',
-      model: 'Test Model',
-      year: 'abc'
+      Make: 'Test Make',
+      Model: 'Test Model',
+      Year: 'abc'
     });
 
   expect(response.status).toBe(400);

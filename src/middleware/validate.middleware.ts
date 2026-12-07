@@ -7,8 +7,13 @@ export const validate = (schema: z.ZodObject<any>) => (
   _res: Response,
   next: NextFunction
 ): void => {
+  console.log('Body BEFORE validation:', req.body);
 
-  const validation = schema.safeParse(req.body);
+  const validation = schema.safeParse({
+      body: req.body,
+      params: req.params,
+      query: req.query
+    });
 
   if (!validation.success) {
 
@@ -17,7 +22,16 @@ export const validate = (schema: z.ZodObject<any>) => (
     return;
   }
 
-  req.body = validation.data
+  const validatedFields = Object.keys(validation.data.body ?? {});
+
+//#region Added console.log for debugging
+console.log('Fields removed:',
+    Object.keys(req.body ?? {}).filter(
+        field => !validatedFields.includes(field)
+    )
+);
+//#endregion added for debugging
+  req.body = validation.data.body;
 
   next();
 };

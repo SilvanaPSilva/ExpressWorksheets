@@ -3,14 +3,16 @@ import { CarController } from '../controllers/cars';
 import { authenticateKey } from '../middleware/auth.middleware'; // Import the authentication middleware
 import { logRequest } from '../middleware/logging.middleware'; // Import the logging middleware
 import { validate } from '../middleware/validate.middleware';
-import { createCarZSchema } from '../models/cars';
+import { carParamsSchema, createCarZSchema } from '../models/cars';
 import { updateCarZSchema } from '../models/cars';
+
 
 const router = Router();
 const carController = new CarController(); 
 
 router.get('/', carController.getCars);
-router.get('/:id', carController.getCarById); 
+//router.get('/:id', carController.getCarById); 
+router.get('/:id', validate(carParamsSchema),carController.getCarById); 
 router.post('/', authenticateKey, logRequest, validate(createCarZSchema), carController.createCar);
 router.put('/:id', authenticateKey, logRequest, validate(updateCarZSchema), carController.updateCar);
 router.delete('/:id', carController.deleteCar); 

@@ -1,45 +1,45 @@
 import { createCarZSchema } from "../../src/models/cars";
 
 const validCar = {
-    "make": "Una",
-    "model": "0871234567",
-    "year": 1980
+    "Make": "Una",
+    "Model": "0871234567",
+    "Year": 1980
 }
 
 describe('Test Car Validation', () => {
-    it('should pass for the following valid data', () => {
-
+    it('Should pass for the following valid data', () => {
         expect(() => createCarZSchema.parse(
-            validCar)).not.toThrow();
+            {body: validCar})).not.toThrow();
     });
 
-  it('should pass for the following valid data - no date', () => {
-
-        expect(() => createCarZSchema.parse(
-            { ...validCar, "year": undefined })).not.toThrow();
+  it('Should pass for the following valid data - no date', () => {
+        expect(() => createCarZSchema.parse({
+            body: { ...validCar, "Year": undefined }
+        })).not.toThrow();
     });
 
-        it('should fail for the too early year ', () => {
+        it('Should fail for the too early Year ', () => {
 
-        expect(() => createCarZSchema.parse(
-            { ...validCar, "year": 1949 })).toThrow();
+        expect(() => createCarZSchema.parse({
+            body: { ...validCar, "Year": 1949 }
+        })).toThrow();
     });
 
-    it('should fail for the unparsaable year ', () => {
+    it('Should fail for the unparsaable Year ', () => {
 
         expect(() => createCarZSchema.parse(
-            { ...validCar, "year": 'wrong year' })).toThrow();
+            { body: { ...validCar, "Year": 'wrong year' } })).toThrow();
     });
 
-    it('should fail for the missing make ', () => {
+    it('Should fail for the missing Make ', () => {
 
         expect(() => createCarZSchema.parse(
-            { ...validCar, "make": undefined })).toThrow();
+            { body: { ...validCar, "Make": undefined } })).toThrow();
     });
 
-    it('should fail for the missing make ', () => {
+    it('Should fail for the missing Model ', () => {
 
         expect(() => createCarZSchema.parse(
-            { ...validCar, "model": '' })).toThrow();
+            { body: { ...validCar, "Model": '' } })).toThrow();
     });
 });
