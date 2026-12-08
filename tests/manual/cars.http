@@ -7,10 +7,9 @@ content-type: application/json
 x-api-key: blahblah
 
 {
-  "Make": "Make2",
-  "Model": "Model2",
-  "Year": 2020,
-  "Colour": "blue"
+  "Make": "Volkswagen",
+  "Model": "Golf",
+  "Year": 2020
 }
 
 ###
@@ -34,11 +33,9 @@ content-type: application/json
 DELETE  {{endpoint}}/{{newCar}} HTTP/1.1
 content-type: application/json
 
-
 ###
 DELETE  {{endpoint}}/casa HTTP/1.1
 content-type: application/json
-
 
 ###
 PUT  {{endpoint}}/6acab644a37aacc98fa475c8 HTTP/1.1
@@ -46,7 +43,7 @@ content-type: application/json
 x-api-key: blahblah
 
 {
-  "Make": "Make2",
-  "Model": "Model2",
-  "Year": 1940
+  "Make": "Renault",
+  "Model": "Clio",
+  "Year": 2023
 }
