@@ -2,7 +2,7 @@ import express, { Application, Request, Response } from "express";
 import { errorHandler } from "./middleware/error.middleware";
 import { swaggerSpec } from "./config/swagger";
 import swaggerUi from 'swagger-ui-express';
-import carRoutes from './routes/cars'; 
+import carRoutes from './routes/cars';
 import cors from 'cors';
 import 'dotenv/config';
 
