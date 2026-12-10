@@ -9,9 +9,8 @@ import mongoose from 'mongoose';
 
 
 describe('GET /cars', () => {
-    it('returns all cars', async () => {
-        const response = await request(app)
-        
+    it('Returns all cars', async () => {
+        const response = await request(app)        
         .get('/api/v1/cars');
 
         expect(response.status).toBe(200);
@@ -21,7 +20,7 @@ describe('GET /cars', () => {
 });
 
 describe('Car CRUD lifecycle', () => {
-  it('should create, retrieve, update and delete a car', async () => {
+  it('Should create, retrieve, update and delete a car', async () => {
     const carData = {
       Make: 'Test Make',
       Model: 'Test Model',
@@ -97,7 +96,7 @@ describe('Car CRUD lifecycle', () => {
 });
 //test no api key for post request
 describe('Car API error responses', () => {
-  it('should reject a POST without an API key', async () => {
+  it('Should reject a POST without an API key', async () => {
     const response = await request(app)
       .post('/api/v1/cars')
       .send({
@@ -107,12 +106,11 @@ describe('Car API error responses', () => {
       });
 
     expect(response.status).toBe(401);
-    expect(response.body.message).toBe(
-      'Unauthorized: Missing api-key header'
-    );
+    expect(response.body.message)
+    .toBe('Unauthorized: Missing api-key header');
   });
   //test invalid year for POST REQUEST
-  it('should reject a POST with an invalid year', async () => {
+  it('Should reject a POST with an invalid year', async () => {
   const response = await request(app)
     .post('/api/v1/cars')
     .set('x-api-key', 'blahblah')
@@ -121,22 +119,20 @@ describe('Car API error responses', () => {
       Model: 'Test Model',
       Year: 1940
     });
-
   expect(response.status).toBe(400);
   expect(response.body.message).toBe('Validation failed');
   expect(response.body.errors).toEqual(
     expect.arrayContaining([
       expect.objectContaining({
-        path: ['Year'],
+        path: ['body', 'Year'],
         code: 'too_small'
       })
     ])    
   );  
 });
   //Delete inexisting car
-  it('should return 404 when deleting a non-existent car', async () => {
+  it('Should return 404 when deleting a non-existent car', async () => {
   const missingId = new mongoose.Types.ObjectId().toString();
-
   const response = await request(app)
     .delete(`/api/v1/cars/${missingId}`);
 
@@ -144,9 +140,8 @@ describe('Car API error responses', () => {
   expect(response.body.message).toBe('Car not found');
 });
 //test invalid year for PUT REQUEST
-it('should return 404 when updating a non-existent car', async () => {
+it('Should return 404 when updating a non-existent car', async () => {
   const missingId = new mongoose.Types.ObjectId().toString();
-
   const response = await request(app)
     .put(`/api/v1/cars/${missingId}`)
     .set('x-api-key', 'blahblah')
@@ -160,9 +155,8 @@ it('should return 404 when updating a non-existent car', async () => {
   expect(response.body.message).toBe('Car not found');
 });
 //test unauthorized PUT REQUEST
-it('should return 401 when updating a car without an API key', async () => {
+it('Should return 401 when updating a car without an API key', async () => {
   const missingId = new mongoose.Types.ObjectId().toString();
-
   const response = await request(app)
     .put(`/api/v1/cars/${missingId}`)
     //.set('x-api-key', 'blahblah')
@@ -174,11 +168,11 @@ it('should return 401 when updating a car without an API key', async () => {
 
   expect(response.status).toBe(401);
   expect(response.body.message).toBe('Unauthorized: Missing api-key header');
+  
 });
 //test invalid year for PUT REQUEST
-it('should return 400 when updating a car with an invalid year', async () => {
+it('Should return 400 when updating a car with an invalid year', async () => {
   const missingId = new mongoose.Types.ObjectId().toString();
-
   const response = await request(app)
     .put(`/api/v1/cars/${missingId}`)
     .set('x-api-key', 'blahblah')
@@ -190,5 +184,13 @@ it('should return 400 when updating a car with an invalid year', async () => {
 
   expect(response.status).toBe(400);
   expect(response.body.message).toBe('Validation failed');
+  expect(response.body.errors).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({
+        path: ['body', 'Year'],
+        code: 'invalid_type'
+      })
+    ])
+  );
 });
 });
