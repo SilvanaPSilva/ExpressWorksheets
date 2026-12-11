@@ -1,0 +1,190 @@
+import { Request, Response } from 'express';
+import { AuthService } from '../services/auth';
+import { UnauthorizedError } from '../apperrors/apperrors';
+
+const authService = new AuthService();
+export class AuthController {
+    /**
+    * @openapi
+    * /auth/register:
+    *   post:
+    *     summary: Register a new user
+    *     tags:
+    *       - Auth
+    *     requestBody:
+    *       required: true
+    *       content:
+    *         application/json:
+    *           schema:
+    *             $ref: '#/components/schemas/RegisterInput'
+    *     responses:
+    *       201:
+    *         description: User created
+    *       400:
+    *         description: Validation failed
+    *       409:
+    *         description: User already exists
+    *       500:
+    *         description: Internal server error
+    */
+    register = async (req: Request, res: Response): Promise<void> => {
+        const { name, email, password } = req.body;
+        const user = await authService.register(name, email, password);
+
+        res.status(201).json(user);
+    };
+
+    /**
+    * @openapi
+    * /auth/login:
+    *   post:
+    *     summary: Log in and receive a JWT
+    *     tags:
+    *       - Auth
+    *     requestBody:
+    *       required: true
+    *       content:
+    *         application/json:
+    *           schema:
+    *             $ref: '#/components/schemas/LoginInput'
+    *     responses:
+    *       200:
+    *         description: Logged in, returns { token }
+    *       400:
+    *         description: Validation failed
+    *       401:
+    *         description: Invalid credentials
+    *       500:
+    *         description: Internal server error
+    */
+    login = async (req: Request, res: Response): Promise<void> => {
+
+        const { email, password } = req.body;
+        const token = await authService.login(email, password);
+
+        res.status(200).json({ token });
+    };
+
+    /**
+   * @openapi
+   * /auth/me:
+   *   get:
+   *     summary: Get the logged-in user
+   *     tags:
+   *       - Auth
+   *     responses:
+   *       200:
+   *         description: The authenticated user`s details
+   *         content:
+   *           aplication/json:
+   *             schema:
+   *               $ref: '#/components/schemas/PublicUser'
+   *       401:
+   *         description: Missing, invalid or expired token
+   */
+    me = async (req: Request, res: Response): Promise<void> => {
+        // req.user was set by authenticateJWT
+        const user = await authService.getUserById(req.user!.sub);
+        res.status(200).json(user);
+    };
+
+    /**
+    * @openapi
+    * /auth/me:
+    *   put:
+    *     summary: Update the authenticated user's name and email
+    *     tags:
+    *       - Auth    
+    *     requestBody:
+    *       required: true
+    *       content:
+    *         application/json:
+    *           schema:
+    *             type: object
+    *             required:
+    *               - name
+    *               - email
+    *             properties:
+    *               name:
+    *                 type: string
+    *                 minLength: 1
+    *               email:
+    *                 type: string
+    *                 format: email
+    *     responses:
+    *       200:
+    *         description: User updated successfully           
+    *       400:
+    *         description: Validation failed
+    *       401:
+    *         description: Missing, invalid or expired token
+    *       409:
+    *         description: Email already in use
+    *       500:
+    *         description: Internal server error        
+    */
+    uptadeUser = async (req: Request, res: Response): Promise<void> => {
+        if (!req.user) {
+            throw new UnauthorizedError('Authentication required');
+        }
+
+        const { name, email } = req.body;
+        const user = await authService.updateUser(req.user.sub, name, email);
+        res.status(200).json(user);
+    }
+
+    /**
+    * @openapi
+    * /auth/me/password:
+    *   put:
+    *     summary: Update the authenticated user's password
+    *     tags:
+    *       - Auth    
+    *     requestBody:
+    *       required: true
+    *       content:
+    *         application/json:
+    *           schema:
+    *             type: object
+    *             required:
+    *               - currentPassword
+    *               - newPassword
+    *             properties:
+    *               currentPassword:
+    *                 type: string
+    *                 format: password
+    *                 minLength:1
+    *                 maxLength:64
+    *               newPassword:
+    *                 type: string
+    *                 format: password
+    *                 minLength:6
+    *                 maxLength:64
+    *     responses:
+    *       200:
+    *         description: Password updated successfully           
+    *       400:
+    *         description: Validation failed
+    *       401:
+    *         description: Missing, invalid or expired token, incorrect current password
+    *       409:
+    *         description: Email already in use
+    *       500:
+    *         description: Internal server error        
+    */
+    uptadePassword = async (req: Request, res: Response): Promise<void> => {
+        if (!req.user) {
+            throw new UnauthorizedError('Authentication required');
+        }
+
+        const { currentPassword, newPassword } = req.body;
+        await authService.updatePassword (
+            req.user.sub, currentPassword, newPassword
+        )
+        
+        res.status(200).json({
+            message: "Password update succefully"
+        });
+    }
+
+}

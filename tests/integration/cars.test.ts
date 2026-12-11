@@ -1,6 +1,7 @@
 import request from "supertest";
 import { app } from "../../src/app";
 import mongoose from 'mongoose';
+
 // import { connectDB } from "../../src/config/database";
 
 // beforeAll(async () => {
@@ -71,8 +72,7 @@ describe('Car CRUD lifecycle', () => {
 
       // 4. Delete it
       const deleted = await request(app)
-        .delete(`/api/v1/cars/${carId}`)
-        .set('x-api-key', 'blahblah');
+        .delete(`/api/v1/cars/${carId}`).set('x-api-key', 'blahblah');
 
       expect(deleted.status).toBe(200);
       expect(deleted.body.message).toBe('Car deleted successfully');

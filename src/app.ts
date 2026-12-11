@@ -2,9 +2,10 @@ import express, { Application, Request, Response } from "express";
 import { errorHandler } from "./middleware/error.middleware";
 import { swaggerSpec } from "./config/swagger";
 import swaggerUi from 'swagger-ui-express';
-import carRoutes from './routes/cars';
 import cors from 'cors';
 import 'dotenv/config';
+import carRoutes from './routes/cars';
+import authRoutes from './routes/auth';
 
 //old imports
 //import { env } from "./config/env";
@@ -37,6 +38,9 @@ app.use((req, _res, next) => {
 app.use(cors());
 app.use(express.json())
 // reads JSON data sent in the request body and makes it available in req.body.
+
+app.use('/api/v1/auth', authRoutes);
+// ... the rest of app.ts
 
 app.use('/api/v1/cars', carRoutes);
 // Registers the car routes without adding autentication.

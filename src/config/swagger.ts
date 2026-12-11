@@ -6,7 +6,7 @@ const options: swaggerJSDoc.Options = {
         info: {
             title: 'Car API',
             version: '1.0.0',
-            description: 'REST API for managing cars'
+            description: 'REST API for managing Cars'
         },
         servers: [
             {
@@ -28,7 +28,6 @@ const options: swaggerJSDoc.Options = {
             }
         ]
     },
-    //apis: ['./src/controllers/*.ts']
     apis: ['./src/controllers/*.ts', './src/models/*.ts']
 };
 
