@@ -8,6 +8,17 @@
 @testPassword = password123
 
 ###
+@cookieValue = {{loginUser.response.headers.Set-Cookie}}
+
+POST {{authEndpoint}}/auth/refresh HTTP/1.1
+Cookie: {{cookieValue}}
+
+###
+
+POST {{authEndpoint}}/auth/logout HTTP/1.1
+Cookie: {{cookieValue}}
+
+###
 # Register new user - [C]RUD OPERATIONS
 # @name newUser
 POST {{authEndpoint}}/auth/register HTTP/1.1
