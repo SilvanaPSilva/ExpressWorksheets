@@ -5,7 +5,7 @@
 #aut.http | Data testing login
 @name = Ivete
 @testEmail = ivetesangalo@example.com
-@testPassword = newPassword123
+@testPassword = password123
 
 ###
 # Register new user - [C]RUD OPERATIONS
